@@ -26,12 +26,13 @@ def crc(a:bytes):
 			else:
 				h = 0
 			crc <<= 1
-		crc = crc & 0xFFFF
+			crc = crc & 0xFFFF
 			if h == 1:
 				crc ^= 0x1021
 	crc ^= 0x0000
 	return crc.to_bytes(2,'little')
-
-fsstp = bytes.fromhex("03 02 01 00")
-port.write(initial + fsstp + crc(fsstp))
-print(crc(bytes.fromhex("03 02 31 00")))
+def srwt(a):
+	fsstp = bytes.fromhex(a)
+	port.write(initial + fsstp + crc(fsstp))
+#print(crc(bytes.fromhex("03 02 31 00")))
+srwt("03 20 01 04 00 00 97 43")
