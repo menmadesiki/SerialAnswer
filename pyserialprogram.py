@@ -10,7 +10,7 @@ port = serial.Serial('/dev/pts/1')
 #铭牌
 #port.write(firsstep)
 
-initial = "A5 5A 03"
+initial = bytes.fromhex("A5 5A")
 
 #线栏的「无校验」指串口的奇偶校验位。每个请求帧和应答帧均带有独立的 CRC。参与计算的字段按发送顺序为 VER、TYPE、SEQ、LEN 和 DATA，共 4 + LEN 个原始字节。载荷为空时，最后一个参与计算的字节为 LEN 的 00。
 
@@ -18,17 +18,20 @@ initial = "A5 5A 03"
 
 def crc(a:bytes):
 	crc = 0xFFFF
-	for i in a[2:]:
+	for i in a:
 		crc = (i << 8) ^ crc
 		for index in range(8):
 			if crc & 0x8000:
 				h = 1
 			else:
 				h = 0
-			crc << 1
-			crc = crc & 0xFFFF
-			if h = 1:
-				crc = crc ^ 0x1021
-	return (crc ^ 0x0000)
+			crc <<= 1
+		crc = crc & 0xFFFF
+			if h == 1:
+				crc ^= 0x1021
+	crc ^= 0x0000
+	return crc.to_bytes(2,'little')
 
-
+fsstp = bytes.fromhex("03 02 01 00")
+port.write(initial + fsstp + crc(fsstp))
+print(crc(bytes.fromhex("03 02 31 00")))
