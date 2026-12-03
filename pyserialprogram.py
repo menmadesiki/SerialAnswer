@@ -35,4 +35,4 @@ def srwt(a):
 	fsstp = bytes.fromhex(a)
 	port.write(initial + fsstp + crc(fsstp))
 #print(crc(bytes.fromhex("03 02 31 00")))
-srwt("03 20 01 04 00 00 97 43")
+srwt("03 20 02 04 00 00 A1 43")
