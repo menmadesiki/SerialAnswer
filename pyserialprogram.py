@@ -36,5 +36,9 @@ def srwt(a):
 	port.write(initial + fsstp + crc(fsstp))
 #print(crc(bytes.fromhex("03 02 31 00")))
 srwt("03 01 00 00")
+#铭牌
 srwt("03 20 05 04 66 E6 98 43")
-srwt("03 20 04 00")
+#样本1的1000峰值
+srwt("03 02 06 00")
+#测通道号 01 00
+
